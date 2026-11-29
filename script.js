@@ -73,3 +73,90 @@ profileOverlay?.addEventListener("click", (event) => {
 document.addEventListener("keydown", (event) => {
   if (event.key === "Escape") closeCharacterProfile();
 });
+
+// ForgottenTale – Google Analytics consent
+const cookieBanner = document.getElementById("cookie-banner");
+const acceptAnalytics = document.getElementById("accept-analytics");
+const rejectAnalytics = document.getElementById("reject-analytics");
+
+const GA_MEASUREMENT_ID = "G-P5PF556W3K";
+const CONSENT_KEY = "forgottentale-analytics-consent";
+
+function loadGoogleAnalytics() {
+    if (window.forgottenTaleAnalyticsLoaded) return;
+
+    window.forgottenTaleAnalyticsLoaded = true;
+
+    window.dataLayer = window.dataLayer || [];
+
+    function gtag() {
+        window.dataLayer.push(arguments);
+    }
+
+    window.gtag = gtag;
+
+    gtag("consent", "default", {
+        analytics_storage: "denied",
+        ad_storage: "denied",
+        ad_user_data: "denied",
+        ad_personalization: "denied"
+    });
+
+    gtag("consent", "update", {
+        analytics_storage: "granted"
+    });
+
+    gtag("js", new Date());
+    gtag("config", GA_MEASUREMENT_ID);
+
+    const googleScript = document.createElement("script");
+    googleScript.async = true;
+    googleScript.src =
+        "https://www.googletagmanager.com/gtag/js?id=" +
+        GA_MEASUREMENT_ID;
+
+    document.head.appendChild(googleScript);
+}
+
+function saveAnalyticsConsent(choice) {
+    try {
+        localStorage.setItem(CONSENT_KEY, choice);
+    } catch (error) {
+        console.warn("Could not save analytics consent.", error);
+    }
+
+    if (cookieBanner) {
+        cookieBanner.hidden = true;
+    }
+
+    if (choice === "accepted") {
+        loadGoogleAnalytics();
+    }
+}
+
+if (cookieBanner && acceptAnalytics && rejectAnalytics) {
+    let savedConsent = null;
+
+    try {
+        savedConsent = localStorage.getItem(CONSENT_KEY);
+    } catch (error) {
+        console.warn("Could not read analytics consent.", error);
+    }
+
+    if (savedConsent === "accepted") {
+        loadGoogleAnalytics();
+    } else if (savedConsent === "rejected") {
+        cookieBanner.hidden = true;
+    } else {
+        cookieBanner.hidden = false;
+    }
+
+    acceptAnalytics.addEventListener("click", () => {
+        saveAnalyticsConsent("accepted");
+    });
+
+    rejectAnalytics.addEventListener("click", () => {
+        saveAnalyticsConsent("rejected");
+    });
+}
+
