@@ -238,3 +238,61 @@ body.profile-open { overflow: hidden; }
   .hero-actions { width: 100%; max-width: 340px; flex-direction: column; }
   .hero-actions .button { width: 100%; }
 }
+/* ForgottenTale – Cookie consent panel */
+.cookie-banner {
+    position: fixed;
+    bottom: 20px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: min(90%, 520px);
+    z-index: 9999;
+    background: #171322;
+    border: 1px solid #8b70bd;
+    border-radius: 12px;
+    padding: 22px;
+    color: #eee8ff;
+    box-shadow: 0 8px 30px rgba(0, 0, 0, 0.6);
+    font-family: inherit;
+}
+
+.cookie-banner[hidden] {
+    display: none;
+}
+
+.cookie-content h3 {
+    color: #c6a5ff;
+    margin-top: 0;
+    letter-spacing: 2px;
+}
+
+.cookie-content p {
+    line-height: 1.6;
+    font-size: 14px;
+}
+
+.cookie-actions {
+    display: flex;
+    gap: 12px;
+    flex-wrap: wrap;
+    margin-top: 18px;
+}
+
+.cookie-actions button {
+    flex: 1;
+    min-width: 110px;
+    padding: 11px 16px;
+    border: 1px solid #a98bdc;
+    border-radius: 6px;
+    cursor: pointer;
+    background: #382753;
+    color: white;
+    font-weight: bold;
+}
+
+.cookie-actions button:hover {
+    background: #594078;
+}
+
+#reject-analytics {
+    background: transparent;
+}
