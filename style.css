@@ -296,3 +296,43 @@ body.profile-open { overflow: hidden; }
 #reject-analytics {
     background: transparent;
 }
+
+
+/* OFFICIAL TRAILER */
+
+.section-trailer {
+  text-align: center;
+}
+
+.trailer-description {
+  max-width: 600px;
+  margin: 0 auto 30px;
+  color: #b8b8c9;
+  line-height: 1.8;
+}
+
+.trailer-video {
+  width: min(850px, 100%);
+  margin: 0 auto;
+  aspect-ratio: 16 / 9;
+  background: #080811;
+  border: 2px solid rgba(160, 130, 255, 0.6);
+  border-radius: 12px;
+  overflow: hidden;
+  box-shadow: 0 0 30px rgba(120, 80, 255, 0.15);
+}
+
+.trailer-video iframe {
+  width: 100%;
+  height: 100%;
+  display: block;
+  border: 0;
+}
+
+.trailer-caption {
+  margin-top: 20px;
+  color: #9292a8;
+  font-size: 12px;
+  letter-spacing: 3px;
+}
+
